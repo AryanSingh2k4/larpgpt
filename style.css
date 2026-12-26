@@ -154,7 +154,7 @@ main .offer {
   left: 50%;
   transform: translate(-50%, -32px);
 }
-h1 {
+.center h1 {
   position: absolute;
   bottom: calc(100% + 42px);
   margin: 0;
@@ -290,7 +290,7 @@ a {
   transform: none;
   margin: 20px auto;
 }
-.chat h1,
+.chat .center h1,
 .chat .ideas,
 #open,
 .closed aside,
@@ -328,7 +328,7 @@ a {
   #log {
     width: calc(100% - 24px);
   }
-  h1 {
+  .center h1 {
     font-size: 24px;
     bottom: calc(100% + 30px);
   }
@@ -350,4 +350,225 @@ a {
     height: 54px;
     gap: 14px;
   }
+}
+body:not(.chat) #model,
+body:not(.chat) #tools,
+.chat main .offer {
+  display: none;
+}
+#model {
+  max-width: 50%;
+  overflow: hidden;
+  font-size: 16px;
+}
+#tools {
+  margin-left: auto;
+  font-size: 15px;
+}
+.row,
+.tabs,
+.actions {
+  display: flex;
+  align-items: center;
+}
+.row button:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  display: block;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+.row button + button {
+  width: auto;
+  font-size: 12px;
+  color: #888;
+}
+.actions {
+  gap: 3px;
+  margin: 5px 0 16px;
+}
+.actions button,
+.tabs button {
+  min-height: 32px;
+  padding: 6px 9px;
+  font-size: 14px;
+  color: #aaa;
+}
+.userActions {
+  justify-content: end;
+}
+#log .user {
+  margin-bottom: 0;
+}
+#log img,
+.grid img {
+  max-width: 100%;
+  border-radius: 16px;
+}
+#log details {
+  background: #292929;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+#log table {
+  display: block;
+  overflow: auto;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 8px;
+  border: 1px solid #555;
+}
+dialog {
+  font-size: 16px;
+}
+article h2,
+#workspace h2 {
+  margin: 10px 0 24px;
+  font-size: 22px;
+}
+article p,
+#workspace p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #a6a6a6;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin: 16px 0;
+  color: #bbb;
+}
+label input,
+select {
+  font-size: 16px;
+  margin-top: 7px;
+  color: white;
+}
+select {
+  width: 100%;
+  padding: 10px;
+  background: #333;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+article small {
+  margin: 0 0 0 auto;
+  color: #aaa;
+  font-weight: 400;
+}
+button.primary {
+  justify-content: center;
+  background: #ededed;
+  color: #222;
+  width: 100%;
+  margin: 10px 0;
+}
+.danger {
+  color: #ff9387;
+}
+.wide {
+  width: min(850px, 96vw);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 12px;
+}
+.grid button {
+  padding: 18px;
+  flex-direction: column;
+  align-items: start;
+  background: #303030;
+  overflow: hidden;
+}
+.grid button:hover {
+  background: #393939;
+}
+.grid strong {
+  letter-spacing: 0;
+  font-size: 16px;
+}
+.grid span {
+  font-size: 14px;
+  color: #aaa;
+  line-height: 1.5;
+}
+#workspace {
+  width: min(400px, 40vw);
+  background: #242424;
+  border-left: 1px solid #383838;
+  padding: 22px;
+  overflow: auto;
+  font-size: 16px;
+}
+.exit {
+  float: right;
+  font-size: 25px;
+}
+.tabs {
+  border-bottom: 1px solid #444;
+  padding-bottom: 14px;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+#workspace textarea {
+  width: 100%;
+  border: 1px solid #555;
+  background: #191919;
+  padding: 12px;
+  min-height: 150px;
+  max-height: 54vh;
+  border-radius: 14px;
+  font: 15px/1.55 monospace;
+  resize: vertical;
+}
+#workspace pre,
+details pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+#workspace pre:empty {
+  display: none;
+}
+@media (max-width: 850px) {
+  #workspace {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(420px, 100vw);
+    z-index: 5;
+  }
+  main header {
+    padding: 0 4px;
+  }
+  #model {
+    max-width: 34%;
+  }
+  #tools {
+    padding: 0 4px;
+  }
+}
+article textarea {
+  width: 100%;
+  height: 150px;
+  padding: 12px;
+  background: #333;
+  border-radius: 12px;
+}
+article iframe {
+  width: 100%;
+  height: 60vh;
+  border: none;
+  background: white;
+}
+#log {
+  font-size: 17px;
+}
+#log > p {
+  color: #aaa;
 }

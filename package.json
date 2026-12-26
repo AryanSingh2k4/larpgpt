@@ -15,9 +15,13 @@
   },
   "homepage": "https://github.com/AryanSingh2k4/larpgpt#readme",
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^2.0.96",
+    "ai": "^6.0.353",
     "dompurify": "^3.5.2",
+    "idb-keyval": "^6.3.0",
     "lucide": "^1.96.0",
-    "marked": "^18.4.4"
+    "marked": "^18.4.4",
+    "zod": "^4.6.7"
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.mjs",
