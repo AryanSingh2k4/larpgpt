@@ -130,6 +130,12 @@ function render() {
   for (const m of chat.messages) {
     const el = add(log, "div", m.content);
     el.className = m.role;
+    if (m.image) {
+      const img = add(log, "img", "");
+      img.src = "data:image/png;base64," + m.image;
+      img.alt = "Generated image";
+      img.style.maxWidth = "100%";
+    }
     if (m.role === "assistant")
       el.innerHTML = purify.sanitize(marked.parse(m.content), {
         FORBID_TAGS: ["img", "style", "form", "input", "button"],
@@ -192,7 +198,9 @@ $("#library").onclick = () => {
   chats.forEach((c) => row(panel, c));
 };
 $("#images").onclick = () => {
-  show("Images", "No images yet");
+  const gallery = chats.filter((c) => c.messages.some((m) => m.image));
+  show("Images", gallery.length ? "" : "No images yet");
+  gallery.forEach((c) => row(panel, c));
   add(panel, "button", "Create an image", () => {
     load();
     draft("Create an image of ");
@@ -245,8 +253,19 @@ function dictate() {
   $("#mic").classList.add("active");
 }
 $("#mic").onclick = dictate;
-async function reply() {
-  return "This frontend preview is waiting for a model connection.";
+async function reply(messages, signal) {
+  const res = await fetch("/api/chat", {
+    method: "POST",
+    signal,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      messages: messages.map(({ role, content }) => ({ role, content })),
+      think: $("#think").classList.contains("active"),
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw Error(data.error);
+  return { role: "assistant", content: data.text, image: data.image };
 }
 $("form").onsubmit = async (e) => {
   e.preventDefault();
@@ -266,7 +285,7 @@ $("form").onsubmit = async (e) => {
   log.scrollTop = log.scrollHeight;
   try {
     const answer = await reply(current.messages, request.signal);
-    current.messages.push({ role: "assistant", content: answer });
+    current.messages.push(answer);
   } catch (err) {
     if (controller === request && !request.signal.aborted)
       show("Message failed", err.message);
@@ -275,7 +294,12 @@ $("form").onsubmit = async (e) => {
       controller = null;
       render();
       box.oninput();
-      if (!temporary) localStorage.chats = JSON.stringify(chats);
+      if (!temporary)
+        try {
+          localStorage.chats = JSON.stringify(chats);
+        } catch {
+          show("Storage full", "Export your chats before leaving this page.");
+        }
     }
   }
 };

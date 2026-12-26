@@ -20,8 +20,10 @@
     "marked": "^18.4.4"
   },
   "scripts": {
-    "start": "vite",
-    "build": "vite build"
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "build": "vite build",
+    "dev": "vite",
+    "test": "node --test"
   },
   "devDependencies": {
     "prettier": "^3.10.3",
