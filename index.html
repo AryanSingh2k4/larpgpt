@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ChatGPT</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside>
+      <header>
+        <strong>ChatGPT</strong
+        ><button id="search" title="Search chats">
+          <i data-lucide="search"></i></button
+        ><button id="collapse" title="Close sidebar">
+          <i data-lucide="panel-left"></i>
+        </button>
+      </header>
+      <nav>
+        <button id="fresh"><i data-lucide="square-pen"></i>New chat</button>
+        <button id="images"><i data-lucide="images"></i>Images</button>
+        <button id="library"><i data-lucide="library-big"></i>Library</button>
+        <button id="plugins"><i data-lucide="plug-zap"></i>Plugins</button>
+        <button id="more"><i data-lucide="layout-grid"></i>More</button>
+        <h3>Projects</h3>
+        <div id="projects"></div>
+        <h3>Recents</h3>
+        <div id="recents"></div>
+      </nav>
+      <footer>
+        <button id="profile">
+          <b>AS</b><span>Aryan Singh<small>Free</small></span>
+        </button>
+        <button class="offer"><i data-lucide="gift"></i>Claim offer</button>
+      </footer>
+    </aside>
+    <div id="shade"></div>
+    <main>
+      <header>
+        <button id="open" title="Open sidebar">
+          <i data-lucide="panel-left"></i>
+        </button>
+        <button class="offer"><i data-lucide="gift"></i>Free offer</button>
+        <button id="temp" title="Temporary chat">
+          <i data-lucide="hat-glasses"></i>
+        </button>
+      </header>
+      <section id="log"></section>
+      <div class="center">
+        <h1>What’s on the agenda today?</h1>
+        <form>
+          <button type="button" id="attach" title="Add files">
+            <i data-lucide="plus"></i>
+          </button>
+          <input
+            id="file"
+            type="file"
+            hidden
+            accept=".txt,.md,.csv,.js,.json,.py"
+          />
+          <textarea
+            rows="1"
+            aria-label="Message"
+            placeholder="Ask ChatGPT"
+          ></textarea>
+          <button type="button" id="think" title="Think">
+            <i data-lucide="brain"></i><span>Think</span>
+          </button>
+          <button type="button" id="mic" title="Dictate">
+            <i data-lucide="mic"></i>
+          </button>
+          <button id="send" title="Voice mode">
+            <i data-lucide="audio-lines"></i>
+          </button>
+        </form>
+        <div class="ideas">
+          <button data-hint="Create an image of ">
+            <i data-lucide="image"></i>Create an image or sticker
+          </button>
+          <button data-hint="Help me write ">
+            <i data-lucide="pencil"></i>Write or edit
+          </button>
+          <button data-hint="Search the web for ">
+            <i data-lucide="globe"></i>Search the web
+          </button>
+        </div>
+      </div>
+    </main>
+    <dialog>
+      <button id="close" title="Close"><i data-lucide="x"></i></button>
+      <article></article>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
